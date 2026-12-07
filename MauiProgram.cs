@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using TamasDariaLab7.Data;
 
 namespace TamasDariaLab7
 {
@@ -15,8 +16,12 @@ namespace TamasDariaLab7
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddSingleton<ShoppingListDatabase>();
+            builder.Services.AddSingleton<ListEntryPage>(); //ca sa creeze singur clasa o data, la fel ca adddbcontext la asp.net
+            builder.Services.AddSingleton<ListPage>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?> <!--afiseaza toate listele in CollectionView, selectarea deschide ListPage -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TamasDariaLab7.Models" 
+             x:Class="TamasDariaLab7.ListEntryPage"
+             Title="My Shopping Lists">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Shopping List"
+                        Clicked="OnShopListAddedClicked" />
+    </ContentPage.ToolbarItems>
+
+    <CollectionView x:Name="collectionView"
+                    Margin="20"
+                    SelectionMode="Single"
+                    SelectionChanged="OnSelectionChanged" >
+        <CollectionView.EmptyView>
+            <Label Text="No shopping lists yet." />
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:ShopList">
+                <VerticalStackLayout Padding="0.8">
+                    <Label Text="{Binding Description}" FontSize="18" />
+                    <Label Text="{Binding UpdateSourceEventName, StringFormat='0:dd.MM.yyyy HH:mm}'}" 
+                           FontSize="13" TextColor="Gray" />
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
