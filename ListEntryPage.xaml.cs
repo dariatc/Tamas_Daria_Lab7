@@ -14,9 +14,33 @@ public partial class ListEntryPage : ContentPage
     }
 
     //Se executa de fiecare data cand pagina este vizibila, deci si la revenire
-
-    private void ToolbarItem_Clicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
+        base.OnAppearing();
+        collectionView.ItemsSource = await database.GetShopListsAsync();
+    }
 
+    async void OnShopListAddedClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ListPage), new Dictionary<string, object>
+        {
+            ["ShopList"] = new ShopList()
+        });
+    }
+
+    async void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is not ShopList shopList)
+        {
+            return;
+        }
+
+        //deselectam elementul ca aceeasi lista sa nu poata fi aleasa din nou
+        collectionView.SelectedItem = null;
+
+        await Shell.Current.GoToAsync(nameof(ListPage), new Dictionary<string, object> //naviagre se face cu shell.current.gotoasync si transmite paginii listpage in dictionar cu cheie ShopList
+        {
+            ["ShopList"] = shopList
+        });
     }
 }
