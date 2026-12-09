@@ -50,5 +50,15 @@ namespace TamasDariaLab7.Data
             var db = await GetConnectionAsync();
             return await db.DeleteAsync(sList);
         }
+
+        public async Task<List<ShopList>> SearchShopListsAsync(string text)
+        {
+            var db = await GetConnectionAsync();//mereu incepi cu conectare, await ca sa fie async conectarea
+            return await db.Table<ShopList>() //si la return await ca fie dat async rezultatul
+                .Where(s => s.Description.Contains(text))
+                .OrderByDescending(d => d.Date)
+                .ToListAsync(); //nu trb sa fie nullable pt ca doar return o lista goala
+
+        }
     }
 }

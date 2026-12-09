@@ -11,6 +11,10 @@
                 MaxLength="250"
                 HeightRequest="100" />
 
+        <Entry Placeholder="Enter the budget"
+       Text="{Binding Budget}"
+       Keyboard="Numeric" />
+
         <Grid ColumnDefinitions="*,*" ColumnSpacing="10" >
             <Button Text="Save" 
                 Clicked="OnSaveButtonClicked" />
@@ -18,5 +22,6 @@
                 Text="Delete"
                 Clicked="OnDeleteButtonClicked" />
         </Grid>
+
     </VerticalStackLayout>
 </ContentPage>

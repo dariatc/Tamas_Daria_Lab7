@@ -6,10 +6,10 @@ namespace TamasDariaLab7;
 
 public partial class ListEntryPage : ContentPage
 {
-	readonly ShoppingListDatabase database;
+    readonly ShoppingListDatabase database;
     public ListEntryPage(ShoppingListDatabase database)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         this.database = database;
     }
 
@@ -42,5 +42,18 @@ public partial class ListEntryPage : ContentPage
         {
             ["ShopList"] = shopList
         });
+    }
+
+    async void OnSearch(object? sender, TextChangedEventArgs e)
+    {
+        var text = e.NewTextValue;
+
+        collectionView.ItemsSource = string.IsNullOrWhiteSpace(text)
+            ? await database.GetShopListsAsync()
+            : await database.SearchShopListsAsync(text);
+
+        //daca e goala lista DIN FUNCTIA SEARCH, oricum am in xaml la collectionview.empty un text
+        //daca e goala de la INCEPUT in text, inseamna ca nu s-a trimis nimic
+
     }
 }

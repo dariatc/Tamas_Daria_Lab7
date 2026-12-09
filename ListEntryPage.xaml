@@ -9,7 +9,14 @@
                         Clicked="OnShopListAddedClicked" />
     </ContentPage.ToolbarItems>
 
-    <CollectionView x:Name="collectionView"
+    <VerticalStackLayout Padding="0,8">
+        
+        <SearchBar x:Name="searchbar"
+                Placeholder="Search by description"
+                Margin="20"
+                TextChanged="OnSearch" />
+
+        <CollectionView x:Name="collectionView"
                     Margin="20"
                     SelectionMode="Single"
                     SelectionChanged="OnSelectionChanged" >
@@ -18,12 +25,14 @@
         </CollectionView.EmptyView>
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="models:ShopList">
-                <VerticalStackLayout Padding="0.8">
+                <VerticalStackLayout Padding="0,8">
                     <Label Text="{Binding Description}" FontSize="18" />
-                    <Label Text="{Binding UpdateSourceEventName, StringFormat='0:dd.MM.yyyy HH:mm}'}" 
+                    <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" 
                            FontSize="13" TextColor="Gray" />
-                </VerticalStackLayout>
+                    <Label Text="{Binding Budget,StringFormat='{0:N2} lei'}" />
+                    </VerticalStackLayout>
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>
+ </VerticalStackLayout>
 </ContentPage>

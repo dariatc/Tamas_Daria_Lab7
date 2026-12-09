@@ -14,24 +14,32 @@ public partial class ListPage : ContentPage, IQueryAttributable
 		this.database = database;
 	}
 
-   //primeste parametrii transmisi prin gotoasync
-   public void ApplyQueryAttributes(IDictionary<string, object> query)
+   //primeste parametrii transmisi prin gotoasync, adica primeste obiectul trimis de la entrypage
+   public void ApplyQueryAttributes(IDictionary<string, object> query) 
     {
         if (query.TryGetValue("ShopList", out var value) && value is ShopList slist)
-            BindingContext = slist;
+            BindingContext = slist; 
         else
             BindingContext = new ShopList();
     }
 
     async void OnSaveButtonClicked(object? sender, EventArgs e)
     {
-        var slist = (ShopList)BindingContext;
+        var slist = (ShopList)BindingContext; //ia inapoi obiectul din bindincontext ca sa il salveze
         if(string.IsNullOrWhiteSpace(slist.Description))
         {
             await DisplayAlert("Date incomplete",
                 "Introduceti descrierea listei de cumparaturi",
-                "OK"); 
-            return; //titlu, mesaj, buton
+                "OK"); //titlu, mesaj, buton
+            return; 
+        }
+
+        if( slist.Budget < 0)
+        {
+            await DisplayAlert("Date incomplete",
+                "Introduceti un buget valid",
+                "OK");
+            return;
         }
 
         slist.Date = DateTime.Now;
