@@ -85,5 +85,10 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
-
+	<ItemGroup>
+		<Compile Remove="ShoppingListAPI\**" />
+		<Content Remove="ShoppingListAPI\**" />
+		<None Remove="ShoppingListAPI\**" />
+		<EmbeddedResource Remove="ShoppingListAPI\**" />
+	</ItemGroup>
 </Project>
