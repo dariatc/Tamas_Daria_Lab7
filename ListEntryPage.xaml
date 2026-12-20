@@ -11,10 +11,10 @@
 
     <VerticalStackLayout Padding="0,8">
         
-        <SearchBar x:Name="searchbar"
+       <!-- <SearchBar x:Name="searchbar"
                 Placeholder="Search by description"
                 Margin="20"
-                TextChanged="OnSearch" />
+                TextChanged="OnSearch" /> -->
 
         <CollectionView x:Name="collectionView"
                     Margin="20"

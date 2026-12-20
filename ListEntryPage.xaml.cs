@@ -6,18 +6,32 @@ namespace TamasDariaLab7;
 
 public partial class ListEntryPage : ContentPage
 {
-    readonly ShoppingListDatabase database;
-    public ListEntryPage(ShoppingListDatabase database)
+    readonly IShopListService service;
+    public ListEntryPage(IShopListService service)
     {
         InitializeComponent();
-        this.database = database;
+        this.service = service;
     }
 
     //Se executa de fiecare data cand pagina este vizibila, deci si la revenire
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        collectionView.ItemsSource = await database.GetShopListsAsync();
+        
+        if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+        {
+            await DisplayAlert("Fara conexiune", "Verificati conexiunea la internet.", "OK");
+            return;
+        }
+        try
+        {
+            collectionView.ItemsSource = await service.GetShopListsAsync();
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlert("Eroare", $"Nu s-au putut incarca listele de cumparaturi." +
+                $" Detalii: {ex.Message}", "OK");
+        }
     }
 
     async void OnShopListAddedClicked(object? sender, EventArgs e)
@@ -44,16 +58,16 @@ public partial class ListEntryPage : ContentPage
         });
     }
 
-    async void OnSearch(object? sender, TextChangedEventArgs e)
-    {
-        var text = e.NewTextValue;
+    //async void OnSearch(object? sender, TextChangedEventArgs e)
+    //{
+    //    var text = e.NewTextValue;
 
-        collectionView.ItemsSource = string.IsNullOrWhiteSpace(text)
-            ? await database.GetShopListsAsync()
-            : await database.SearchShopListsAsync(text);
+    //    collectionView.ItemsSource = string.IsNullOrWhiteSpace(text)
+    //        ? await service.GetShopListsAsync()
+    //        : await service.SearchShopListsAsync(text);
 
-        //daca e goala lista DIN FUNCTIA SEARCH, oricum am in xaml la collectionview.empty un text
-        //daca e goala de la INCEPUT in text, inseamna ca nu s-a trimis nimic
+    //    //daca e goala lista DIN FUNCTIA SEARCH, oricum am in xaml la collectionview.empty un text
+    //    //daca e goala de la INCEPUT in text, inseamna ca nu s-a trimis nimic
 
-    }
+    //}
 }

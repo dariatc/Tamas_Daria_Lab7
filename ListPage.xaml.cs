@@ -1,4 +1,4 @@
-using SQLite;
+
 using TamasDariaLab7.Data;
 using TamasDariaLab7.Models;
 
@@ -7,11 +7,11 @@ namespace TamasDariaLab7;
 public partial class ListPage : ContentPage, IQueryAttributable	
 {
 
-	readonly ShoppingListDatabase database;
-    public ListPage(ShoppingListDatabase database)
+	readonly IShopListService service;
+    public ListPage(IShopListService service)
 	{
 		InitializeComponent();
-		this.database = database;
+		this.service = service;
 	}
 
    //primeste parametrii transmisi prin gotoasync, adica primeste obiectul trimis de la entrypage
@@ -45,12 +45,13 @@ public partial class ListPage : ContentPage, IQueryAttributable
         slist.Date = DateTime.Now;
         try
         {
-            await database.SaveShopListAsync(slist);
+            await service.SaveShopListAsync(slist);
             await Shell.Current.GoToAsync("..");
         }
-        catch(SQLiteException)
+        catch(HttpRequestException ex)
         {
-            await DisplayAlert("Eroare", "Exista deja o lista cu aceasta descriere", "OK");
+            await DisplayAlert("Eroare", $"Nu s-a putut salva lista de cumparaturi." +
+                $" Detalii: {ex.Message}", "OK");
         }
     }
 
@@ -66,7 +67,14 @@ public partial class ListPage : ContentPage, IQueryAttributable
                 return;
             }
 
-            await database.DeleteShopListAsync(slist);
+            try
+            {
+                await service.DeleteShopListAsync(slist);
+            }
+            catch (HttpRequestException ex)
+            {
+                await DisplayAlert("Eroare", $"Nu s-a putut sterge lista de cumparaturi: {ex.Message}", "OK");
+            }
         }
         await Shell.Current.GoToAsync(".."); //revine la pag anterioara
     }

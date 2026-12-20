@@ -16,7 +16,11 @@ namespace TamasDariaLab7
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            builder.Services.AddSingleton<ShoppingListDatabase>();
+            builder.Services.AddSingleton(new HttpClient
+            {
+                BaseAddress = new Uri(Constants.BaseAdress)
+            });
+            builder.Services.AddSingleton<IShopListService, RestShopListService>();
             builder.Services.AddSingleton<ListEntryPage>(); //ca sa creeze singur clasa o data, la fel ca adddbcontext la asp.net
             builder.Services.AddSingleton<ListPage>();
 
