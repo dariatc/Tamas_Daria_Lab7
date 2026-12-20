@@ -8,6 +8,6 @@ namespace TamasDariaLab7.Data; //pt a retine numele si locatia bd
     {
         public static string BaseAdress = 
             DeviceInfo.Platform == DevicePlatform.Android 
-            ? "http://10.0.2.2:5102"
-            : "https://localhost:5102";
+            ? "https://xnpkjjtz-5102.euw.devtunnels.ms/"
+            : "http://localhost:5102";
     }

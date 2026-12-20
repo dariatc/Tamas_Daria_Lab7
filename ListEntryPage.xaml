@@ -11,12 +11,13 @@
 
     <VerticalStackLayout Padding="0,8">
         
-       <!-- <SearchBar x:Name="searchbar"
+        <SearchBar x:Name="searchbar"
                 Placeholder="Search by description"
                 Margin="20"
-                TextChanged="OnSearch" /> -->
-
-        <CollectionView x:Name="collectionView"
+                TextChanged="OnSearch" />
+        <RefreshView x:Name="refre"
+                     Refreshing="OnRefresh">
+            <CollectionView x:Name="collectionView"
                     Margin="20"
                     SelectionMode="Single"
                     SelectionChanged="OnSelectionChanged" >
@@ -34,5 +35,6 @@
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>
- </VerticalStackLayout>
+    </RefreshView>
+    </VerticalStackLayout>
 </ContentPage>

@@ -27,6 +27,12 @@ namespace TamasDariaLab7.Data
             HttpResponseMessage response = slist.ID == 0
                 ? await client.PostAsJsonAsync("api/shoplists", slist)
                 : await client.PutAsJsonAsync($"api/shoplists/{slist.ID}", slist);
+
+            if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+            {
+                throw new HttpRequestException("Exista deja lista.");
+            }
+            response.EnsureSuccessStatusCode();
         }
 
         //DELETE api/shoplists/{id} -> 204 No Content
@@ -35,6 +41,12 @@ namespace TamasDariaLab7.Data
             HttpResponseMessage response = await
                  client.DeleteAsync($"api/shoplists/{slist.ID}");
             response.EnsureSuccessStatusCode();
+
+        }
+
+        public async Task<List<ShopList>> SearchShopListsAsync(string text)
+        {
+            return await client.GetFromJsonAsync<List<ShopList>>($"api/shoplists/search?text={text}") ?? [];
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ShoppingListAPI.Models
 {
@@ -10,5 +11,8 @@ namespace ShoppingListAPI.Models
         public string Description { get; set; }
 
         public DateTime Date { get; set; }
+
+        [Column(TypeName ="decimal(10,2)")]
+        public decimal Budget { get; set; }
     }
 }
